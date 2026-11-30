@@ -59,7 +59,7 @@ export const Timeline = ({ data }) => {
               </h3>
             </div>
 
-            <div className="relative w-full pr-4 pl-20 md:pl-4">
+            <div className="relative w-full min-w-0 pr-0 pl-20 max-sm:pl-16 md:pl-4">
               <h3 className="mb-4 block text-left text-2xl font-bold text-neutral-500 md:hidden dark:text-neutral-500">
                 {item.title}
               </h3>

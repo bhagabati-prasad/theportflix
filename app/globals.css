@@ -27,9 +27,17 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Step the root size down on smaller screens so rem-based type and spacing
+   scale together. 65% (10.4px) made body copy unreadable on phones. */
+@media screen and (max-width: 992px) {
+  html {
+    font-size: 93.75%; /* 15px */
+  }
+}
+
 @media screen and (max-width: 576px) {
   html {
-    font-size: 65%;
+    font-size: 87.5%; /* 14px */
   }
 }
 
@@ -52,11 +60,30 @@ html.lenis {
   max-width: 95% !important;
 }
 
+/* Edge gutters get too tight below ~768px, so swap the percentage cap for
+   a fixed inline padding. */
+@media screen and (max-width: 768px) {
+  .container {
+    max-width: 100% !important;
+    padding-inline: 1.25rem;
+  }
+}
+
 body {
   min-height: 100vh;
   width: 100%;
   position: relative;
+  /* `clip`, not `hidden`: hidden would make body a scroll container and break
+     the `position: sticky` headings in the works and timeline sections. */
+  overflow-x: clip;
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--primary-font-family);
+}
+
+/* Nothing should be able to force a horizontal scrollbar. */
+img,
+svg,
+video {
+  max-width: 100%;
 }

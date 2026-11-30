@@ -74,9 +74,13 @@
             background-color: rgba(6, 33, 48, 0.7);
             padding: 10px;
             border-radius: 8px;
+            flex-shrink: 0;
         }
 
         p {
+            min-width: 0;
+            overflow-wrap: anywhere;
+
             &.label {
                 color: #8c8c8c;
                 font-size: 12px;
@@ -105,10 +109,19 @@
         justify-content: space-between;
         padding: 2.5rem 2rem;
 
+        @media screen and (max-width: 768px) {
+            padding: 1.75rem 1.25rem;
+        }
+
+        @media screen and (max-width: 570px) {
+            padding: 1.25rem 1rem;
+        }
+
         .input_box {
             width: 48%;
+            min-width: 0;
 
-            @media screen and (max-width: 570px) {
+            @media screen and (max-width: 768px) {
                 width: 100%;
             }
 
@@ -128,6 +141,9 @@
 
             input,
             textarea {
+                width: 100%;
+                /* Below 16px iOS Safari zooms the page on focus. */
+                font-size: 16px;
                 color: #ccc;
                 border-radius: 8px;
                 outline: none !important;

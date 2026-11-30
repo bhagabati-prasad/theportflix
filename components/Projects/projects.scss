@@ -8,8 +8,12 @@ $accent: var(--primary-action-color);
     padding: 12rem 0 5rem;
     overflow: hidden;
 
+    @media screen and (max-width: 992px) {
+        padding: 10rem 0 4.5rem;
+    }
+
     @media screen and (max-width: 768px) {
-        padding: 9rem 0 4rem;
+        padding: 8.5rem 0 3.5rem;
     }
 
     .projects_header_bg {
@@ -92,15 +96,19 @@ $accent: var(--primary-action-color);
 }
 
 .projects_title {
-    font-size: 7vw;
+    /* Floors the type on phones and caps it on ultrawide. */
+    font-size: clamp(3rem, 7vw, 8rem);
     font-weight: 300;
     line-height: 1.08;
     letter-spacing: 2px;
     text-transform: uppercase;
     margin-bottom: 2.5rem;
+    overflow-wrap: break-word;
 
     @media screen and (max-width: 768px) {
-        font-size: 13vw;
+        font-size: clamp(2.8rem, 12vw, 6rem);
+        letter-spacing: 1px;
+        margin-bottom: 1.75rem;
     }
 
     .projects_title_line {
@@ -118,6 +126,11 @@ $accent: var(--primary-action-color);
     max-width: 62ch;
     margin-bottom: 4rem;
     font-size: 1.15rem;
+
+    @media screen and (max-width: 768px) {
+        margin-bottom: 2.5rem;
+        font-size: 1.05rem;
+    }
     font-weight: 300;
     line-height: 1.75;
     color: rgba(255, 255, 255, 0.65);
@@ -138,6 +151,11 @@ $accent: var(--primary-action-color);
         padding: 1.5rem 1.75rem;
         background-color: #050505;
 
+        @media screen and (max-width: 570px) {
+            flex-basis: 100%;
+            padding: 1.1rem 1.25rem;
+        }
+
         dt {
             font-size: 0.78rem;
             letter-spacing: 1.4px;
@@ -147,7 +165,7 @@ $accent: var(--primary-action-color);
 
         dd {
             margin: 0;
-            font-size: 2.6rem;
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
             font-weight: 300;
             line-height: 1;
             color: #fff;
@@ -160,6 +178,10 @@ $accent: var(--primary-action-color);
    ============================================================ */
 .projects_body {
     padding-bottom: var(--section-padding);
+
+    @media screen and (max-width: 768px) {
+        padding-bottom: 4rem;
+    }
 }
 
 .projects_filters {
@@ -170,6 +192,11 @@ $accent: var(--primary-action-color);
     gap: 1rem;
     padding-bottom: 2.5rem;
     margin-bottom: 3rem;
+
+    @media screen and (max-width: 768px) {
+        padding-bottom: 1.75rem;
+        margin-bottom: 2rem;
+    }
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
     .projects_filter_group {
@@ -245,8 +272,9 @@ $accent: var(--primary-action-color);
         gap: 2rem;
     }
 
-    @media screen and (max-width: 768px) {
+    @media screen and (max-width: 900px) {
         grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
     }
 }
 
@@ -429,6 +457,11 @@ $accent: var(--primary-action-color);
     position: relative;
     margin-top: 5rem;
     padding: 4rem 2rem;
+
+    @media screen and (max-width: 570px) {
+        margin-top: 3rem;
+        padding: 2.5rem 1.25rem;
+    }
     text-align: center;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 14px;
@@ -466,8 +499,13 @@ $accent: var(--primary-action-color);
     .projects_cta_btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 0.5rem;
         padding: 0.95rem 2rem;
+
+        @media screen and (max-width: 570px) {
+            width: 100%;
+        }
         font-size: 0.95rem;
         letter-spacing: 0.6px;
         border: 1px solid rgba(255, 255, 255, 0.5);

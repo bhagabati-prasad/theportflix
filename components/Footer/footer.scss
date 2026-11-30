@@ -10,6 +10,18 @@ footer {
     .footer_brand {
         font-size: 12vw;
         margin: 4rem 0;
+
+        @media screen and (max-width: 768px) {
+            margin: 2.5rem 0;
+        }
+    }
+
+    .footer_nav_links {
+        @media screen and (max-width: 570px) {
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.25rem;
+        }
     }
 }
 

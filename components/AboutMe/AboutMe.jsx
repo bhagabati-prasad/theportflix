@@ -78,7 +78,7 @@ const AboutMe = () => {
                   Download
                 </button>
               </div> */}
-              <div className="col-span-1 cursor-pointer">
+              <div className="col-span-1 cursor-pointer max-sm:col-span-2">
                 <PixelTransition
                   firstContent={
                     <Link

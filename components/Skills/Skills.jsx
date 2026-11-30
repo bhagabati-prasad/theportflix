@@ -170,12 +170,14 @@ const Skills = () => {
             </div>
             {Object.entries(skills).map(([domain, skillsets], index) => (
               <div key={index} className="grid grid-cols-12">
-                <div className="col-span-1 flex -rotate-90 items-center justify-center">
-                  <h4 className="skill_domain_label h-10 text-sm uppercase">
+                {/* Rotated rail on desktop; a plain heading once it gets too
+                    narrow to read vertically. */}
+                <div className="col-span-1 flex -rotate-90 items-center justify-center max-md:col-span-12 max-md:mb-2 max-md:rotate-0 max-md:justify-start">
+                  <h4 className="skill_domain_label h-10 text-sm uppercase max-md:flex max-md:h-auto max-md:items-center">
                     {domain}
                   </h4>
                 </div>
-                <div className="col-span-11 flex flex-wrap items-center justify-start">
+                <div className="col-span-11 flex flex-wrap items-center justify-start max-md:col-span-12 max-md:justify-center">
                   {skillsets?.map((skill, skillIndex) => (
                     <div key={skillIndex} className="honeycomb_box">
                       <span className="honeycomb_box_content">

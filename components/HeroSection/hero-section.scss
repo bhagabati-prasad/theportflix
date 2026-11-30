@@ -22,8 +22,13 @@ section.hero_section {
       position: relative;
       margin-top: 12rem;
 
+      @media (max-width: 992px) {
+        margin-top: 9rem;
+      }
+
       @media (max-width: 768px) {
         min-height: 70vh;
+        margin-top: 7.5rem;
       }
 
       .hero_primary_row {
@@ -31,15 +36,31 @@ section.hero_section {
         text-transform: uppercase;
         margin-bottom: 10rem;
 
+        @media (max-width: 992px) {
+          margin-bottom: 6rem;
+        }
+
+        @media (max-width: 570px) {
+          margin-bottom: 4rem;
+        }
+
         h1 {
-          font-size: 7vw;
+          /* Floors the type on phones, where a flat 7vw lands near 26px. */
+          font-size: clamp(2.6rem, 7vw, 9rem);
           font-weight: 300;
           line-height: 1.2;
           letter-spacing: 2px;
+          overflow-wrap: break-word;
+
+          @media (max-width: 570px) {
+            /* "Bhagabati&nbsp;Prasad" can't wrap, so it has to fit the line. */
+            font-size: clamp(1.9rem, 8.5vw, 3rem);
+            letter-spacing: 0;
+          }
         }
 
         h2 {
-          font-size: 2.5vw;
+          font-size: clamp(1.05rem, 2.5vw, 3rem);
           font-weight: 500;
           letter-spacing: 2px;
           display: flex;
@@ -47,21 +68,38 @@ section.hero_section {
           margin-top: 2rem;
           user-select: none;
 
+          @media (max-width: 570px) {
+            letter-spacing: 1px;
+            margin-top: 1.25rem;
+          }
+
           span.line {
             height: 1px;
             width: 40px;
+            flex-shrink: 0;
             background-color: #b6a6ff;
             box-shadow: 0 0 14px #00f;
             border-radius: 50px;
             margin-right: 1rem;
             position: relative;
+
+            @media (max-width: 570px) {
+              width: 24px;
+              margin-right: 0.6rem;
+            }
           }
         }
       }
 
       .hero_secondary_row {
+        @media (max-width: 570px) {
+          gap: 0.75rem;
+        }
+
         .link_box {
           position: relative;
+          min-width: 0;
+          overflow: hidden;
           border-radius: var(--border-radius);
           padding: 0.5rem 1rem;
           background-color: rgba(0, 0, 0, 0.05);
@@ -89,6 +127,10 @@ section.hero_section {
           .hero_value {
             color: #fff;
             transition: color 0.3s ease;
+            /* Long emails/handles would otherwise widen the flex row. */
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
           }
 
           &:hover {
