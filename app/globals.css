@@ -12,6 +12,12 @@
   --background: #050505;
   --foreground: #fff;
   --primary-action-color: #3face7;
+  /* Shared bluish text glow. Keep blur radii modest — these land on very
+     large display type, where wide shadows get expensive to paint. */
+  --text-glow-soft: 0 0 12px rgba(63, 172, 231, 0.22);
+  --text-glow: 0 0 16px rgba(63, 172, 231, 0.34), 0 0 40px rgba(63, 172, 231, 0.16);
+  --text-glow-strong: 0 0 14px rgba(63, 172, 231, 0.5),
+    0 0 44px rgba(63, 172, 231, 0.26);
   /* --primary-font-family: "Funnel Display", sans-serif; */
   --primary-font-family: "Inter Tight", sans-serif;
   /* --primary-font-family: "Inter", sans-serif; */

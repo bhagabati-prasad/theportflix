@@ -51,6 +51,7 @@ section.hero_section {
           line-height: 1.2;
           letter-spacing: 2px;
           overflow-wrap: break-word;
+          text-shadow: var(--text-glow);
 
           @media (max-width: 570px) {
             /* "Bhagabati&nbsp;Prasad" can't wrap, so it has to fit the line. */
@@ -63,6 +64,7 @@ section.hero_section {
           font-size: clamp(1.05rem, 2.5vw, 3rem);
           font-weight: 500;
           letter-spacing: 2px;
+          text-shadow: var(--text-glow-strong);
           display: flex;
           align-items: center;
           margin-top: 2rem;
@@ -126,7 +128,7 @@ section.hero_section {
 
           .hero_value {
             color: #fff;
-            transition: color 0.3s ease;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
             /* Long emails/handles would otherwise widen the flex row. */
             overflow: hidden;
             text-overflow: ellipsis;
@@ -138,6 +140,7 @@ section.hero_section {
 
             .hero_value {
               color: #3face7;
+              text-shadow: var(--text-glow-strong);
             }
           }
         }

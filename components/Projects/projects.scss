@@ -93,6 +93,8 @@ $accent: var(--primary-action-color);
     background-color: rgba(63, 172, 231, 0.08);
     border: 1px solid rgba(63, 172, 231, 0.3);
     border-radius: 99px;
+    text-shadow: var(--text-glow-strong);
+    box-shadow: 0 0 24px rgba(63, 172, 231, 0.12);
 }
 
 .projects_title {
@@ -113,12 +115,13 @@ $accent: var(--primary-action-color);
 
     .projects_title_line {
         display: inline-block;
+        text-shadow: var(--text-glow);
     }
 
     .projects_title_accent {
         color: transparent;
         -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
-        text-shadow: 0 0 60px rgba(63, 172, 231, 0.35);
+        text-shadow: 0 0 60px rgba(63, 172, 231, 0.45);
     }
 }
 
@@ -169,6 +172,7 @@ $accent: var(--primary-action-color);
             font-weight: 300;
             line-height: 1;
             color: #fff;
+            text-shadow: var(--text-glow-soft);
         }
     }
 }
@@ -321,10 +325,15 @@ $accent: var(--primary-action-color);
 
         .project_card_cta {
             color: $accent;
+            text-shadow: var(--text-glow-strong);
 
             svg {
                 transform: translateX(5px);
             }
+        }
+
+        .project_card_title {
+            text-shadow: var(--text-glow);
         }
     }
 
@@ -403,6 +412,7 @@ $accent: var(--primary-action-color);
         letter-spacing: 1.6px;
         text-transform: uppercase;
         color: $accent;
+        text-shadow: var(--text-glow-strong);
     }
 
     .project_card_title {
@@ -411,6 +421,7 @@ $accent: var(--primary-action-color);
         font-weight: 300;
         line-height: 1.2;
         text-transform: uppercase;
+        transition: text-shadow 0.3s;
 
         @media screen and (max-width: 570px) {
             font-size: 1.6rem;
@@ -475,6 +486,7 @@ $accent: var(--primary-action-color);
         font-weight: 300;
         text-transform: uppercase;
         letter-spacing: 1px;
+        text-shadow: var(--text-glow);
 
         @media screen and (max-width: 570px) {
             font-size: 1.8rem;

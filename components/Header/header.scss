@@ -54,6 +54,7 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
 
     span:last-child {
       color: $accent;
+      text-shadow: var(--text-glow-strong);
     }
   }
 
@@ -62,7 +63,7 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
     font-weight: 500;
     letter-spacing: 4px;
     white-space: nowrap;
-    transition: color 0.3s;
+    transition: color 0.3s, text-shadow 0.3s;
 
     &:first-child {
       font-size: 0.7rem;
@@ -107,7 +108,7 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
   text-transform: uppercase;
   white-space: nowrap;
   color: rgba(255, 255, 255, 0.62);
-  transition: color 0.28s;
+  transition: color 0.28s, text-shadow 0.28s;
 
   /* Underline grows from the left on hover and stays for the active link. */
   &::after {
@@ -124,6 +125,7 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
     color: #fff;
+    text-shadow: var(--text-glow);
 
     &::after {
       width: 100%;
@@ -132,6 +134,7 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   &.is_active {
     color: #fff;
+    text-shadow: var(--text-glow);
 
     &::after {
       width: 100%;
@@ -158,6 +161,8 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
   color: $accent;
   border: 1px solid rgba(63, 172, 231, 0.45);
   border-radius: 99px;
+  text-shadow: var(--text-glow-strong);
+  box-shadow: 0 0 20px rgba(63, 172, 231, 0.1);
   transition: all 0.28s;
 
   svg {
@@ -168,6 +173,8 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
     color: #050505;
     background-color: $accent;
     border-color: $accent;
+    text-shadow: none;
+    box-shadow: 0 0 26px rgba(63, 172, 231, 0.45);
 
     svg {
       transform: translate(3px, -3px);
@@ -342,7 +349,8 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
     line-height: 1.1;
     text-transform: uppercase;
     letter-spacing: 1px;
-    transition: color 0.28s;
+    text-shadow: var(--text-glow-soft);
+    transition: color 0.28s, text-shadow 0.28s;
   }
 
   .overlay_link_arrow {
@@ -359,6 +367,10 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
     color: $accent;
     padding-left: 1rem;
     outline: none;
+
+    .overlay_link_label {
+      text-shadow: var(--text-glow-strong);
+    }
 
     .overlay_link_num {
       color: $accent;
@@ -377,6 +389,7 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
 
     .overlay_link_label {
       color: $accent;
+      text-shadow: var(--text-glow-strong);
     }
   }
 }

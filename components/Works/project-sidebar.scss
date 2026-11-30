@@ -195,6 +195,7 @@ $duration: 0.42s; // keep in sync with ANIMATION_MS in ProjectSidebar.jsx
         letter-spacing: 1.6px;
         text-transform: uppercase;
         color: var(--primary-action-color);
+        text-shadow: var(--text-glow-strong);
         margin-bottom: 0.6rem;
     }
 
@@ -203,6 +204,7 @@ $duration: 0.42s; // keep in sync with ANIMATION_MS in ProjectSidebar.jsx
         font-weight: 300;
         line-height: 1.1;
         text-transform: uppercase;
+        text-shadow: var(--text-glow);
         margin-bottom: 1rem;
     }
 

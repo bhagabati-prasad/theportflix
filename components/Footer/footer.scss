@@ -10,6 +10,9 @@ footer {
     .footer_brand {
         font-size: 12vw;
         margin: 4rem 0;
+        /* background-clip:text makes the fill transparent, so text-shadow
+           would show through. drop-shadow follows the painted glyphs. */
+        filter: drop-shadow(0 0 18px rgba(63, 172, 231, 0.28));
 
         @media screen and (max-width: 768px) {
             margin: 2.5rem 0;
@@ -51,6 +54,10 @@ footer {
 }
 
 
+
+footer .footer_nav_links a:hover {
+    text-shadow: var(--text-glow);
+}
 
 .heart_icon {
     display: inline-block;

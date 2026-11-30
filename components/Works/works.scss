@@ -90,6 +90,7 @@ $image_section_width: 70%;
                         letter-spacing: 1.6px;
                         text-transform: uppercase;
                         color: var(--primary-action-color);
+                        text-shadow: var(--text-glow-strong);
                         margin-bottom: 0.5rem;
                     }
 
@@ -98,7 +99,7 @@ $image_section_width: 70%;
                         font-weight: 200;
                         text-transform: uppercase;
                         line-height: 1.1;
-                        text-shadow: 0 0 2px #fff;
+                        text-shadow: 0 0 2px #fff, var(--text-glow);
                         margin-bottom: 0.75rem;
                     }
 
