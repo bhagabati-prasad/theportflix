@@ -1,33 +1,165 @@
-.timeline_block {
-    ul {
-        li {
-            margin-bottom: 1rem;
+$accent: var(--primary-action-color);
 
-            .desc {
-                color: #ccc;
-                transition: all .24s;
+@keyframes timeline_pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(63, 172, 231, 0.55);
+    }
+
+    50% {
+        opacity: 0.6;
+        box-shadow: 0 0 0 5px rgba(63, 172, 231, 0);
+    }
+}
+
+.timeline_block {
+    .timeline_meta_row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 1.1rem;
+    }
+
+    .timeline_kind,
+    .timeline_current {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.75rem;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        border-radius: 99px;
+    }
+
+    .timeline_kind {
+        color: rgba(255, 255, 255, 0.7);
+        background-color: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .timeline_current {
+        color: $accent;
+        background-color: rgba(63, 172, 231, 0.1);
+        border: 1px solid rgba(63, 172, 231, 0.35);
+
+        .timeline_current_dot {
+            height: 6px;
+            width: 6px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background-color: $accent;
+            animation: timeline_pulse 2.4s ease-in-out infinite;
+        }
+    }
+
+    .timeline_title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.5rem 1rem;
+        margin-bottom: 0.5rem;
+
+        .timeline_org {
+            font-size: 2.6rem;
+            font-weight: 600;
+            line-height: 1.15;
+
+            @media screen and (max-width: 768px) {
+                font-size: 2.1rem;
+            }
+        }
+
+        .timeline_location {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.5);
+
+            svg {
+                color: $accent;
+            }
+        }
+    }
+
+    .timeline_sub_title {
+        margin-bottom: 0.4rem;
+        font-size: 1.4rem;
+        font-weight: 300;
+        letter-spacing: 0.4px;
+        color: #fff;
+    }
+
+    .timeline_dates {
+        margin-bottom: 1.5rem;
+        font-size: 0.82rem;
+        font-weight: 500;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .timeline_summary {
+        padding-bottom: 1.5rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 1.05rem;
+        font-weight: 300;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.75);
+    }
+
+    .timeline_points {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        margin-bottom: 1.75rem;
+
+        li {
+            position: relative;
+            padding-left: 1.5rem;
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 0.68em;
+                left: 0;
+                height: 5px;
+                width: 5px;
+                border-radius: 50%;
+                background-color: $accent;
+                opacity: 0.8;
             }
 
-            // .flowing_menu {
-            //     height: 0%;
-            //     opacity: 0;
-            //     visibility: hidden;
-            //     transition: all .24s;
-            // }
+            .desc {
+                font-size: 1rem;
+                font-weight: 300;
+                line-height: 1.65;
+                color: #ccc;
+                transition: color 0.24s;
+            }
 
-            // &:hover {
-            //     .desc {
-            //         opacity: 0;
-            //         visibility: hidden;
-            //         height: 0%;
-            //     }
-
-            //     .flowing_menu {
-            //         opacity: 1;
-            //         visibility: visible;
-            //         height: 100%;
-            //     }
-            // }
+            &:hover .desc {
+                color: #fff;
+            }
         }
+    }
+
+    .timeline_tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline_block .timeline_current .timeline_current_dot {
+        animation: none;
     }
 }

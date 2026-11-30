@@ -1,33 +1,9 @@
 import Link from "next/link"
-import { SingleWorkBlock } from "./SingleWorkBlock"
+import WorksList from "./WorksList"
+import { featuredProjects } from "@/lib/projects"
 import "./works.scss"
 
 const Works = () => {
-  const listOfWorks = [
-    {
-      images: [
-        "https://picsum.photos/600/400?random=1",
-        "https://picsum.photos/600/400?random=4",
-        "https://picsum.photos/600/400?random=5",
-      ],
-      title: "iCust - Banking",
-      description:
-        "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dignissimos, atque. Quibusdam eaque pariatur voluptate quos atque molestias laborum numquam similique.",
-    },
-    {
-      images: ["https://picsum.photos/600/400?random=2"],
-      title: "Project 02",
-      description:
-        "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dignissimos, atque. Quibusdam eaque pariatur voluptate quos atque molestias laborum numquam similique.",
-    },
-    {
-      images: ["https://picsum.photos/600/400?random=3"],
-      title: "Project 03",
-      description:
-        "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dignissimos, atque. Quibusdam eaque pariatur voluptate quos atque molestias laborum numquam similique.",
-    },
-  ]
-
   return (
     <section
       className="works_section container mx-auto pb-(--section-padding)"
@@ -48,21 +24,14 @@ const Works = () => {
           </h2>
 
           {/* START: Main works block container */}
-          <div className="work_section_contents relative flex flex-col items-start justify-start gap-14">
-            {/* Single work block */}
-            {listOfWorks &&
-              Array.isArray(listOfWorks) &&
-              listOfWorks?.map((work, index) => (
-                <SingleWorkBlock key={index} index={index} work={work} />
-              ))}
-          </div>
+          <WorksList projects={featuredProjects} />
           {/* END: Main works block container */}
         </div>
       </div>
       <div className="mt-10 flex justify-center">
         <Link
-          href="/"
-          className="hover:text-[#3face7! border border-white px-8 py-4 transition-all hover:border-[#3face7]"
+          href="/projects"
+          className="border border-white px-8 py-4 transition-all hover:border-[#3face7] hover:text-[#3face7]"
         >
           View all projects
         </Link>

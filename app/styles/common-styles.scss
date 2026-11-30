@@ -45,3 +45,26 @@ a {
         font-weight: 700;
     }
 }
+
+
+/* Shared tag pill — used by project cards, the sidebar and the timeline. */
+.project_tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.85);
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 99px;
+    transition: all 0.24s;
+
+    &:hover {
+        color: var(--primary-action-color);
+        border-color: rgba(63, 172, 231, 0.5);
+        background-color: rgba(63, 172, 231, 0.1);
+    }
+}

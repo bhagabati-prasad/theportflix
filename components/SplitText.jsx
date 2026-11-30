@@ -193,4 +193,5 @@ const SplitTextWrapper = ({ children }) => {
   )
 }
 
+export { SplitText }
 export default SplitTextWrapper

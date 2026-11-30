@@ -13,6 +13,9 @@ export default function SmoothScroll() {
       smoothTouch: true,
     })
 
+    // Exposed so overlays (e.g. the project sidebar) can pause page scrolling.
+    window.lenis = lenis
+
     function raf(time) {
       lenis.raf(time)
       requestAnimationFrame(raf)
@@ -22,6 +25,7 @@ export default function SmoothScroll() {
 
     return () => {
       lenis.destroy()
+      if (window.lenis === lenis) delete window.lenis
     }
   }, [])
 

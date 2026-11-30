@@ -14,6 +14,9 @@ export const handleScroll = (e) => {
   const element = document.getElementById(targetId)
   if (element) {
     element.scrollIntoView({ behavior: "smooth" })
+  } else {
+    // Section lives on the homepage — we are on another route (e.g. /projects).
+    window.location.href = `/#${targetId}`
   }
 }
 

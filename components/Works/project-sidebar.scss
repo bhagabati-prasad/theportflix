@@ -1,0 +1,273 @@
+$panel_width: 620px;
+$ease: cubic-bezier(0.16, 1, 0.3, 1);
+$duration: 0.42s; // keep in sync with ANIMATION_MS in ProjectSidebar.jsx
+
+@keyframes project_sidebar_fade_in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes project_sidebar_fade_out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes project_sidebar_slide_in {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes project_sidebar_slide_out {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+.project_sidebar_root {
+    position: fixed;
+    inset: 0;
+    // Above the fixed header (50) and the go-to-top button (999).
+    z-index: 1000;
+
+    .project_sidebar_backdrop {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(6px);
+        cursor: pointer;
+        animation: project_sidebar_fade_in $duration $ease both;
+    }
+
+    .project_sidebar_panel {
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: $panel_width;
+        max-width: 100%;
+        background-color: #0a0a0a;
+        border-left: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: -24px 0 80px rgba(0, 0, 0, 0.6);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        animation: project_sidebar_slide_in $duration $ease both;
+
+        @media screen and (max-width: 768px) {
+            width: 100%;
+            border-left: none;
+        }
+    }
+
+    /* Swap in the dismiss animations — a new name restarts the animation. */
+    &.is_closing {
+        .project_sidebar_backdrop {
+            animation: project_sidebar_fade_out $duration $ease both;
+        }
+
+        .project_sidebar_panel {
+            animation: project_sidebar_slide_out $duration $ease both;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .project_sidebar_backdrop,
+        .project_sidebar_panel {
+            animation: none;
+        }
+    }
+
+    .project_sidebar_close {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        z-index: 3;
+        height: 42px;
+        width: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: #fff;
+        background-color: rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(8px);
+        cursor: pointer;
+        transition: all 0.24s;
+
+        &:hover {
+            color: var(--primary-action-color);
+            border-color: var(--primary-action-color);
+            transform: rotate(90deg);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--primary-action-color);
+            outline-offset: 2px;
+        }
+    }
+
+    .project_sidebar_scroll {
+        flex: 1;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.18);
+            border-radius: 99px;
+        }
+    }
+
+    .project_sidebar_hero {
+        position: relative;
+        height: 260px;
+        width: 100%;
+        overflow: hidden;
+        flex-shrink: 0;
+
+        img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                    rgba(10, 10, 10, 0.25) 0%,
+                    rgba(10, 10, 10, 0.75) 60%,
+                    #0a0a0a 100%);
+        }
+
+        .project_sidebar_count {
+            position: absolute;
+            bottom: 0.5rem;
+            left: 2.5rem;
+            z-index: 2;
+            font-size: 6rem;
+            font-weight: 800;
+            line-height: 1;
+            color: #fff;
+            opacity: 0.25;
+        }
+    }
+
+    .project_sidebar_body {
+        padding: 2rem 2.5rem 3.5rem;
+
+        @media screen and (max-width: 570px) {
+            padding: 1.5rem 1.5rem 3rem;
+        }
+    }
+
+    .project_sidebar_eyebrow {
+        font-size: 0.85rem;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: var(--primary-action-color);
+        margin-bottom: 0.6rem;
+    }
+
+    .project_sidebar_title {
+        font-size: 2.6rem;
+        font-weight: 300;
+        line-height: 1.1;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+    }
+
+    .project_sidebar_meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        opacity: 0.55;
+
+        span+span::before {
+            content: "·";
+            margin-right: 0.75rem;
+        }
+    }
+
+    .project_sidebar_summary {
+        font-size: 1.05rem;
+        font-weight: 300;
+        line-height: 1.7;
+        opacity: 0.85;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .project_sidebar_section {
+        padding-top: 2rem;
+
+        h3 {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+    }
+
+    .project_sidebar_tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .project_sidebar_list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        li {
+            position: relative;
+            padding-left: 1.5rem;
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.65;
+            opacity: 0.8;
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 0.65em;
+                left: 0;
+                height: 5px;
+                width: 5px;
+                border-radius: 50%;
+                background-color: var(--primary-action-color);
+            }
+        }
+    }
+}
