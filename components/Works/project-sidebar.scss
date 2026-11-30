@@ -45,7 +45,7 @@ $duration: 0.42s; // keep in sync with ANIMATION_MS in ProjectSidebar.jsx
 .project_sidebar_root {
     position: fixed;
     inset: 0;
-    // Above the fixed header (50) and the go-to-top button (999).
+    // Above the header (60), nav overlay (55) and go-to-top button (45).
     z-index: 1000;
 
     .project_sidebar_backdrop {
