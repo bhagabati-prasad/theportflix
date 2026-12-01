@@ -29,10 +29,7 @@ const Works = () => {
         </div>
       </div>
       <div className="mt-10 flex justify-center">
-        <Link
-          href="/projects"
-          className="border border-white px-8 py-4 transition-all hover:border-[#3face7] hover:text-[#3face7]"
-        >
+        <Link href="/projects" className="works_cta_btn">
           View all projects
         </Link>
       </div>

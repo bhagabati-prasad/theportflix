@@ -217,7 +217,7 @@ const Contact = () => {
                       ))}
                       <button
                         type="button"
-                        className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#3face7] bg-[#3face7] p-2 font-medium text-black uppercase transition-all hover:bg-transparent hover:text-[#3face7] disabled:cursor-default disabled:bg-neutral-950 disabled:text-white disabled:capitalize"
+                        className="contact_submit_btn flex h-12 w-full items-center justify-center gap-2 p-2 font-medium uppercase"
                         onClick={handleFormSubmit}
                         disabled={!!status}
                       >

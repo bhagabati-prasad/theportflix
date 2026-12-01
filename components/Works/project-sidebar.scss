@@ -113,12 +113,14 @@ $duration: 0.42s; // keep in sync with ANIMATION_MS in ProjectSidebar.jsx
         border: 1px solid rgba(255, 255, 255, 0.2);
         backdrop-filter: blur(8px);
         cursor: pointer;
-        transition: all 0.24s;
+        box-shadow: 0 0 0 rgba(63, 172, 231, 0);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
         &:hover {
             color: var(--primary-action-color);
             border-color: var(--primary-action-color);
-            transform: rotate(90deg);
+            transform: rotate(90deg) scale(1.08);
+            box-shadow: 0 0 20px rgba(63, 172, 231, 0.45);
         }
 
         &:focus-visible {

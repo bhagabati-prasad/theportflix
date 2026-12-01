@@ -230,7 +230,7 @@ $accent: var(--primary-action-color);
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 99px;
     cursor: pointer;
-    transition: all 0.24s;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
     .projects_filter_count {
         font-size: 0.72rem;
@@ -244,13 +244,16 @@ $accent: var(--primary-action-color);
 
     &:hover {
         color: #fff;
-        border-color: rgba(255, 255, 255, 0.4);
+        border-color: $accent;
+        transform: translateY(-2px);
+        box-shadow: 0 0 16px rgba(63, 172, 231, 0.3);
     }
 
     &.is_active {
         color: #050505;
         background-color: #fff;
         border-color: #fff;
+        box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
 
         .projects_filter_count {
             color: #050505;
@@ -509,11 +512,13 @@ $accent: var(--primary-action-color);
     }
 
     .projects_cta_btn {
+        position: relative;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 0.5rem;
         padding: 0.95rem 2rem;
+        overflow: hidden;
 
         @media screen and (max-width: 570px) {
             width: 100%;
@@ -521,17 +526,36 @@ $accent: var(--primary-action-color);
         font-size: 0.95rem;
         letter-spacing: 0.6px;
         border: 1px solid rgba(255, 255, 255, 0.5);
-        border-radius: 99px;
-        transition: all 0.24s;
+        border-radius: 14px;
+        box-shadow: 0 0 0 rgba(63, 172, 231, 0);
+        transition: color 0.3s, border-color 0.3s, background-color 0.3s, transform 0.3s, box-shadow 0.3s;
 
         svg {
             transition: transform 0.24s;
+        }
+
+        /* Diagonal sheen, parked off-canvas until hover. */
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            width: 40%;
+            background: linear-gradient(115deg, transparent, rgba(63, 172, 231, 0.4), transparent);
+            transform: translateX(-160%) skewX(-12deg);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         &:hover {
             color: $accent;
             border-color: $accent;
             background-color: rgba(63, 172, 231, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(63, 172, 231, 0.2), 0 0 22px rgba(63, 172, 231, 0.35);
+
+            &::before {
+                transform: translateX(260%) skewX(-12deg);
+            }
 
             svg {
                 transform: translateX(4px);
@@ -542,11 +566,25 @@ $accent: var(--primary-action-color);
             color: #050505;
             background-color: #fff;
             border-color: #fff;
+            animation: btn-glow-pulse 2.8s ease-in-out infinite;
 
             &:hover {
                 color: #050505;
                 background-color: $accent;
                 border-color: $accent;
+                box-shadow: 0 10px 30px rgba(63, 172, 231, 0.35), 0 0 34px rgba(63, 172, 231, 0.5);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+
+            &::before {
+                display: none;
+            }
+
+            &.is_primary {
+                animation: none;
             }
         }
     }

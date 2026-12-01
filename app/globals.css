@@ -93,3 +93,29 @@ svg,
 video {
   max-width: 100%;
 }
+
+/* -------- Shared button motion -------- */
+/* A diagonal highlight sweeping across a button's own ::before layer. */
+@keyframes btn-sheen {
+  0% {
+    transform: translateX(-130%) skewX(-12deg);
+  }
+
+  100% {
+    transform: translateX(160%) skewX(-12deg);
+  }
+}
+
+/* A slow, idle breathing glow for buttons that should stay inviting at rest. */
+@keyframes btn-glow-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(63, 172, 231, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 22px rgba(63, 172, 231, 0.28);
+  }
+}
+
